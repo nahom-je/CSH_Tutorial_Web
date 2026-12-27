@@ -30,7 +30,7 @@ export default function Navbar() {
       <nav className="navbar" style={{ boxShadow: scrolled ? "0 4px 20px -2px rgba(15, 23, 42, 0.08)" : "none" }}>
         <div className="container navbar-inner">
           <Link to="/" className="logo" aria-label="CSH Tutorial Home">
-            <img src={logo} alt="CSH Tutorial Logo" style={{ height: "38px", width: "38px", objectFit: "cover", borderRadius: "8px", marginRight: "0.5rem", verticalAlign: "middle" }} />
+            <img src={logo} alt="CSH Tutorial Logo" style={{ height: "38px", width: "38px", objectFit: "cover", borderRadius: "50%", marginRight: "0.5rem", verticalAlign: "middle" }} />
             CSH Tutorial
           </Link>
 
