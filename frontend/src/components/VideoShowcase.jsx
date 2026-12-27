@@ -66,21 +66,6 @@ export default function VideoShowcase() {
           <div className="video-ambient-glow" aria-hidden="true" />
 
           <div className="video-window">
-            {/* Window bar */}
-            <div className="video-window-header">
-              <div className="video-window-dots">
-                <span className="dot dot-red" />
-                <span className="dot dot-yellow" />
-                <span className="dot dot-green" />
-              </div>
-              <div className="video-window-title">
-                <span>📹 CSH_Tutorial_Freshman_Orientation.mp4</span>
-              </div>
-              <div className="video-window-badge">
-                <span>JU Freshmen Guide</span>
-              </div>
-            </div>
-
             {/* Video Player Wrapper */}
             <div className="video-player-wrapper">
               <video
