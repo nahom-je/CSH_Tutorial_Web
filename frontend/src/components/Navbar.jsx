@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { BOT_USERNAME } from "../data/courses";
-import logo from "../assets/LOGO.jpg";
+import logo from "../assets/LOGO.png";
 
 export default function Navbar() {
   const [scrolled,    setScrolled]    = useState(false);
