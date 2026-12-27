@@ -1411,7 +1411,7 @@ section {
   pointer-events: all;
 }
 
-.mobile-nav a {
+.mobile-nav a:not(.btn) {
   color: var(--text-primary);
   font-size: 1rem;
   font-weight: 600;
@@ -1422,7 +1422,7 @@ section {
   transition: background var(--transition), color var(--transition);
 }
 
-.mobile-nav a:hover {
+.mobile-nav a:not(.btn):hover {
   background: var(--bg-surface);
   color: var(--primary);
 }
