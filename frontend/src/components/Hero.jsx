@@ -56,7 +56,12 @@ export default function Hero() {
             <Link
               to="/exam"
               className="btn btn-outline btn-lg"
-              style={{ borderColor: "var(--accent)", color: "var(--accent-dark)", fontWeight: "600" }}
+              style={{
+                background: "var(--secondary-light)",
+                borderColor: "rgba(0, 106, 99, 0.28)",
+                color: "var(--secondary-dark)",
+                fontWeight: "600",
+              }}
             >
               🎯 Mock Exam
             </Link>
