@@ -1,12 +1,21 @@
 // src/components/Navbar.jsx
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Menu } from "lucide-react";
 import { BOT_USERNAME } from "../data/courses";
 import logo from "../assets/LOGO.png";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 export default function Navbar() {
-  const [scrolled,    setScrolled]    = useState(false);
-  const [menuOpen,    setMenuOpen]    = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const isHomePage = location.pathname === "/";
 
@@ -26,88 +35,105 @@ export default function Navbar() {
   ];
 
   return (
-    <>
-      <nav className="navbar" style={{ boxShadow: scrolled ? "0 4px 20px -2px rgba(15, 23, 42, 0.08)" : "none" }}>
-        <div className="container navbar-inner">
-          <Link to="/" className="logo" aria-label="CSH Tutorial Home">
-            <img src={logo} alt="CSH Tutorial Logo" style={{ height: "38px", width: "38px", objectFit: "cover", borderRadius: "50%", marginRight: "0.5rem", verticalAlign: "middle" }} />
-            CSH Tutorial
-          </Link>
-
-          <ul className="nav-links">
-            {navLinks.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
-              </li>
-            ))}
-            <li>
-              <Link
-                to="/exam"
-                className="nav-exam-link"
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  flexDirection: "row",
-                  gap: "6px",
-                  fontWeight: "600",
-                  color: "var(--secondary-dark)",
-                  padding: "0 0.85rem",
-                  height: "34px",
-                  boxSizing: "border-box",
-                  borderRadius: "9999px",
-                  background: "var(--secondary-light)",
-                  border: "1px solid rgba(0, 106, 99, 0.22)",
-                  transition: "var(--transition)",
-                  whiteSpace: "nowrap",
-                  flexShrink: 0,
-                  lineHeight: "1",
-                  textDecoration: "none",
-                }}
-              >
-                <span style={{ whiteSpace: "nowrap", display: "inline-flex", alignItems: "center" }}>{"🎯\u00A0Mock\u00A0Exam"}</span>
-              </Link>
-            </li>
-          </ul>
-
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <button
-              className="mobile-menu-btn"
-              onClick={() => setMenuOpen((p) => !p)}
-              aria-label="Toggle navigation"
-              aria-expanded={menuOpen}
-            >
-              <span style={{ transform: menuOpen ? "rotate(45deg) translate(5px, 5px)" : "none" }} />
-              <span style={{ opacity: menuOpen ? 0 : 1 }} />
-              <span style={{ transform: menuOpen ? "rotate(-45deg) translate(5px, -5px)" : "none" }} />
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
-      <nav className={`mobile-nav ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
+    <header
+      className={`sticky top-0 z-40 w-full border-b border-border bg-background transition-shadow duration-150 ${
+        scrolled ? "shadow-sm" : ""
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
-          to="/exam"
-          className="btn btn-primary"
-          style={{ marginBottom: "0.5rem", display: "flex", justifyContent: "center", gap: "8px" }}
-          onClick={() => setMenuOpen(false)}
+          to="/"
+          className="flex shrink-0 items-center gap-2.5 font-[var(--font-display)] text-lg font-extrabold tracking-tight text-primary no-underline hover:text-primary"
+          aria-label="CSH Tutorial Home"
         >
-          🎯 Mock Exam Portal
+          <img
+            src={logo}
+            alt="CSH Tutorial Logo"
+            className="h-9 w-9 rounded-full object-cover"
+          />
+          <span>CSH Tutorial</span>
         </Link>
-        {navLinks.map((l) => (
-          <a key={l.label} href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
-        ))}
-        <a
-          href={`https://t.me/${BOT_USERNAME}?start=full`}
-          className="btn btn-outline"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setMenuOpen(false)}
-        >
-          🚀 Telegram Bot
-        </a>
-      </nav>
-    </>
+
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-5 md:flex">
+          {navLinks.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              className="whitespace-nowrap text-sm font-semibold text-muted-foreground transition-colors hover:text-primary"
+            >
+              {l.label}
+            </a>
+          ))}
+          <Link
+            to="/exam"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-secondary/25 bg-[var(--secondary-light)] px-3.5 text-xs font-bold text-[var(--secondary-dark)] transition-opacity hover:opacity-90"
+          >
+            🎯 Mock Exam
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="h-10 w-10 border-border text-primary"
+                  aria-label="Toggle navigation"
+                />
+              }
+            >
+              <Menu className="h-5 w-5" />
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[82vw] max-w-sm bg-background p-5">
+              <SheetHeader className="border-b border-border pb-4 text-left">
+                <SheetTitle className="flex items-center gap-2.5 font-[var(--font-display)] text-lg font-extrabold text-primary">
+                  <img
+                    src={logo}
+                    alt="CSH Tutorial Logo"
+                    className="h-8 w-8 rounded-full object-cover"
+                  />
+                  <span>CSH Tutorial</span>
+                </SheetTitle>
+              </SheetHeader>
+
+              <div className="mt-4 flex flex-col gap-2">
+                <Link
+                  to="/exam"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  🎯 Mock Exam Portal
+                </Link>
+
+                <div className="my-2 flex flex-col divide-y divide-border/60">
+                  {navLinks.map((l) => (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="py-3 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+
+                <a
+                  href={`https://t.me/${BOT_USERNAME}?start=full`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-muted"
+                >
+                  🚀 Telegram Bot
+                </a>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
   );
 }

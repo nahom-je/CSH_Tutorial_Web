@@ -1,5 +1,11 @@
 // src/components/FAQ.jsx
-import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const FAQS = [
   {
@@ -33,45 +39,48 @@ const FAQS = [
 ];
 
 export default function FAQ() {
-  const [openIdx, setOpenIdx] = useState(null);
-
-  const toggle = (i) => setOpenIdx((prev) => (prev === i ? null : i));
-
   return (
-    <section className="faq" id="faq" aria-labelledby="faq-heading">
-      <div className="container">
-        <div className="badge" style={{ marginBottom: "1rem" }}>❓ FAQ</div>
-        <h2 className="section-title" id="faq-heading">
-          Frequently asked <span className="text-gradient">questions</span>
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="border-b border-border bg-background py-14 sm:py-16"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Badge
+          variant="outline"
+          className="mb-4 h-auto rounded-full border-[#C5D4EE] bg-[var(--primary-light)] px-3.5 py-1 text-xs font-bold text-primary"
+        >
+          ❓ FAQ
+        </Badge>
+        <h2
+          id="faq-heading"
+          className="font-[var(--font-display)] text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+        >
+          Frequently asked{" "}
+          <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            questions
+          </span>
         </h2>
-        <p className="section-subtitle">
+        <p className="mt-3 max-w-2xl text-base text-muted-foreground">
           Can't find your answer? Message @Umeribnukedir directly on Telegram.
         </p>
 
-        <div className="faq-grid">
+        <Accordion className="mt-8 max-w-3xl gap-3">
           {FAQS.map((item, i) => (
-            <div className="faq-item" key={i}>
-              <button
-                id={`faq-q-${i}`}
-                className="faq-question"
-                onClick={() => toggle(i)}
-                aria-expanded={openIdx === i}
-                aria-controls={`faq-a-${i}`}
-              >
+            <AccordionItem
+              key={item.q}
+              value={`faq-${i}`}
+              className="rounded-xl border border-border bg-card px-5 shadow-xs"
+            >
+              <AccordionTrigger className="py-4 text-left font-[var(--font-sans)] text-sm font-bold text-foreground hover:no-underline sm:text-base">
                 {item.q}
-                <span className="chevron" aria-hidden="true">▾</span>
-              </button>
-              <div
-                id={`faq-a-${i}`}
-                className={`faq-answer ${openIdx === i ? "open" : ""}`}
-                role="region"
-                aria-labelledby={`faq-q-${i}`}
-              >
-                <p>{item.a}</p>
-              </div>
-            </div>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
+                {item.a}
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </div>
     </section>
   );

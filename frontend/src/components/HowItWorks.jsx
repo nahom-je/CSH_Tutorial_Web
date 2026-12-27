@@ -1,4 +1,9 @@
 // src/components/HowItWorks.jsx
+import { AlertTriangle } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
 const STEPS = [
   {
     n: 1,
@@ -24,45 +29,64 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="how-it-works" id="how" aria-labelledby="how-heading">
-      <div className="container">
-        <div className="badge" style={{ marginBottom: "1rem" }}>🗺️ The Process</div>
-        <h2 className="section-title" id="how-heading">
-          Get access in <span className="text-gradient">4 simple steps</span>
+    <section
+      id="how"
+      aria-labelledby="how-heading"
+      className="border-b border-border bg-background py-14 sm:py-16"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Badge
+          variant="outline"
+          className="mb-4 h-auto rounded-full border-[#C5D4EE] bg-[var(--primary-light)] px-3.5 py-1 text-xs font-bold text-primary"
+        >
+          🗺️ The Process
+        </Badge>
+        <h2
+          id="how-heading"
+          className="font-[var(--font-display)] text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+        >
+          Get access in{" "}
+          <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            4 simple steps
+          </span>
         </h2>
-        <p className="section-subtitle">
+        <p className="mt-3 max-w-2xl text-base text-muted-foreground">
           No complicated sign-ups. Everything happens right inside Telegram.
         </p>
 
-        <div className="steps-grid">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step) => (
-            <div className="card step-card" key={step.n}>
-              <div className="step-number" aria-label={`Step ${step.n}`}>{step.n}</div>
-              <h3 className="step-title">{step.title}</h3>
-              <p className="step-desc">{step.desc}</p>
-            </div>
+            <Card
+              key={step.n}
+              className="border-border bg-card text-center shadow-xs transition-colors hover:border-primary/40"
+            >
+              <CardContent className="flex flex-col items-center p-6">
+                <div
+                  className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary font-[var(--font-display)] text-lg font-extrabold text-primary-foreground"
+                  aria-label={`Step ${step.n}`}
+                >
+                  {step.n}
+                </div>
+                <h3 className="font-[var(--font-display)] text-base font-bold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {step.desc}
+                </p>
+              </CardContent>
+            </Card>
           ))}
         </div>
 
-        {/* Safety note */}
-        <div
-          className="card"
-          style={{
-            marginTop: "2.5rem",
-            padding: "1.25rem 1.5rem",
-            borderColor: "#FCD34D",
-            background: "#FFFBEB",
-          }}
-        >
-          <p style={{ fontSize: "0.92rem", color: "#92400E", display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-            <span aria-hidden="true" style={{ fontSize: "1.2rem" }}>⚠️</span>
-            <span>
-              <strong style={{ color: "#78350F" }}>Safety Notice:</strong> Only pay to the official account holder name shown in the bot.
-              Nobody else is authorized to collect payments for CSH Tutorial.
-              If someone else asks for payment, report it to @Umeribnukedir immediately.
-            </span>
-          </p>
-        </div>
+        <Alert className="mt-8 border-amber-300 bg-amber-50 text-amber-950">
+          <AlertTriangle className="h-5 w-5 text-amber-700" />
+          <AlertTitle className="font-bold text-amber-900">Safety Notice</AlertTitle>
+          <AlertDescription className="text-sm text-amber-900">
+            Only pay to the official account holder name shown in the bot. Nobody else is authorized
+            to collect payments for CSH Tutorial. If someone else asks for payment, report it to
+            @Umeribnukedir immediately.
+          </AlertDescription>
+        </Alert>
       </div>
     </section>
   );
