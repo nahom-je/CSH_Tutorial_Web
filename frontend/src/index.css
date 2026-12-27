@@ -3358,38 +3358,33 @@ section {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  background: #EEF2FF;
+  background: var(--primary-light);
   color: var(--primary);
-  border: 1px solid rgba(79, 70, 229, 0.25);
+  border: 1px solid #C5D4EE;
   font-weight: 700;
-  padding: 0.4rem 1rem;
+  padding: 0.35rem 0.9rem;
   border-radius: 9999px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .video-showcase-container {
   position: relative;
-  max-width: 58rem;
-  margin: 0 auto 3.5rem;
+  max-width: 56rem;
+  margin: 0 auto 3rem;
 }
 
 .video-ambient-glow {
-  position: absolute;
-  inset: -20px;
-  background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.2) 0%, rgba(124, 58, 237, 0.1) 40%, transparent 75%);
-  filter: blur(40px);
-  z-index: 0;
-  pointer-events: none;
+  display: none;
 }
 
 .video-window {
   position: relative;
   z-index: 1;
-  background: #0B0F19;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 1.25rem;
+  background: #0B1C30;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--shadow-md);
 }
 
 .video-window-header {
@@ -3437,7 +3432,8 @@ section {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #000000;
+  min-height: 230px;
+  background: #0B1C30;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3458,6 +3454,7 @@ section {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 1rem 1.25rem;
   cursor: pointer;
   z-index: 2;
   user-select: none;
@@ -3466,77 +3463,91 @@ section {
 .video-overlay-tint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.75) 100%);
-  backdrop-filter: blur(2px);
-  transition: all 0.3s ease;
+  background: linear-gradient(180deg, rgba(11, 28, 48, 0.55) 0%, rgba(11, 28, 48, 0.85) 100%);
+  transition: background var(--transition);
 }
 
 .video-overlay:hover .video-overlay-tint {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.65) 100%);
-  backdrop-filter: blur(1px);
+  background: linear-gradient(180deg, rgba(11, 28, 48, 0.45) 0%, rgba(11, 28, 48, 0.78) 100%);
 }
 
 .video-play-btn-pulse {
   position: relative;
   z-index: 3;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .video-play-btn {
-  width: 76px;
-  height: 76px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: var(--gradient-brand);
+  background: var(--secondary);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.6), 0 0 0 8px rgba(255, 255, 255, 0.15);
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  padding-left: 4px;
+  box-shadow: 0 6px 20px rgba(0, 106, 99, 0.45), 0 0 0 6px rgba(255, 255, 255, 0.16);
+  transition: transform var(--transition), background-color var(--transition);
+  padding-left: 3px;
 }
 
 .video-overlay:hover .video-play-btn {
-  transform: scale(1.1);
-  box-shadow: 0 15px 35px rgba(79, 70, 229, 0.8), 0 0 0 12px rgba(255, 255, 255, 0.25);
+  transform: scale(1.06);
+  background: var(--secondary-dark);
 }
 
 .video-overlay-info {
   position: relative;
   z-index: 3;
   text-align: center;
-  max-width: 36rem;
-  padding: 0 1.5rem;
+  max-width: 34rem;
+  padding: 0 0.75rem;
 }
 
 .video-tag-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.15);
+  gap: 0.4rem;
+  background: rgba(15, 41, 74, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(8px);
   color: #FFFFFF;
-  padding: 0.25rem 0.75rem;
+  padding: 0.22rem 0.7rem;
   border-radius: 9999px;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .video-overlay-title {
   color: #FFFFFF;
-  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  font-size: clamp(0.98rem, 2.8vw, 1.45rem);
   font-weight: 800;
   line-height: 1.3;
-  margin-bottom: 0.4rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  margin-bottom: 0.3rem;
 }
 
 .video-overlay-sub {
-  color: #CBD5E1;
-  font-size: 0.88rem;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  color: #E2E8F0;
+  font-size: clamp(0.76rem, 2vw, 0.88rem);
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .video-player-wrapper {
+    aspect-ratio: auto;
+    min-height: 245px;
+  }
+  .video-play-btn {
+    width: 54px;
+    height: 54px;
+  }
+  .video-play-btn svg {
+    width: 28px;
+    height: 28px;
+  }
+  .video-play-btn-pulse {
+    margin-bottom: 0.6rem;
+  }
 }
 
 /* ── Highlights Grid ──────────────────────────────────────────────── */
