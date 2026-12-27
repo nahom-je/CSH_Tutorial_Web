@@ -71,17 +71,6 @@ export default function Navbar() {
           </ul>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <a
-              href={`https://t.me/${BOT_USERNAME}?start=full`}
-              className="btn btn-primary"
-              style={{ padding: "0.55rem 1.1rem", fontSize: "0.88rem", whiteSpace: "nowrap" }}
-              id="nav-cta"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              🚀 Get Access
-            </a>
-
             <button
               className="mobile-menu-btn"
               onClick={() => setMenuOpen((p) => !p)}
